@@ -1,58 +1,80 @@
-Voice-Controlled Car Robot
+# Voice-Controlled Robot Car
 
-An Arduino-based robotic vehicle designed to operate hands-free using smartphone voice commands. The system leverages Bluetooth communication to provide an accessible and intuitive mobility solution for individuals with physical disabilities.
-Project Status: Active / Prototype
-Tech Stack: Arduino, Embedded C/C++, Bluetooth (HC-05), Android
+We built a four-wheel car that responds to spoken directions from an Android phone. An Arduino Uno receives each command over Bluetooth and controls the motors. This was our second-year Diploma ECE team project at K. L. Nagaswamy Memorial Polytechnic College, Madurai.
 
-Problem Statement
-Many amputees and individuals with physical disabilities depend heavily on others for mobility and daily activities. Although robotic systems controlled by joysticks or touch-based interfaces exist, these methods can still be challenging or impractical for users with limited motor control.
-There is a strong need for a hands-free, voice-driven mobility solution that is simple, affordable, and intuitive to operate.
+[**Watch the demo with sound (31 s, MP4)**](Voice-Demo.mp4) · [Arduino sketch](Voice-Controlled-Car-Robot.ino) · [Build photos](Build-Photos.pdf) · [Project report](Project-Report.pdf)
 
-Proposed Solution
-The Voice-Controlled Car Robot enables users to control a robotic vehicle using spoken commands through a smartphone application. By combining speech recognition with embedded systems, the project eliminates the need for physical interaction.
+| Our prototype | Right and left turns |
+| :---: | :---: |
+| [<img src="Prototype.jpg" width="560" alt="Four-wheel robot with a battery pack, motor shield and HC-05 on a black chassis">](Build-Photos.pdf) | [<img src="Drive-Test.gif" width="286" alt="The car turns right and then left on a tiled floor">](Voice-Demo.mp4) |
 
-System Workflow
-Input:
-The user speaks commands such as “move forward,” “turn left,” or “stop” into a custom Android application.
-Processing:
-The application converts voice input into text and transmits the command wirelessly to the robot using a Bluetooth (HC-05) module.
-Execution:
-An Arduino UNO receives the command, processes the text string, and controls the motors through an L298N motor driver to perform the desired movement.
+**Drive test · 19 January 2025** — The car moves forward, reverses and turns in both directions. The recording captures all four spoken commands. The sketch also accepts “stop”.
 
-Key Components
-Microcontroller: Arduino UNO (ATmega328P)
-Communication Module: HC-05 Bluetooth Module (UART protocol)
-Motor Driver: L298N Dual H-Bridge
-Drive System: 100 RPM DC Motors
-Power Supply: 12V DC source
-Development Environment: Arduino IDE (C/C++)
+## Problem statement
 
-Applications & Target Audience
-Assistive Technology
-Can be adapted for wheelchairs or mobility aids to enhance independence for individuals with disabilities.
-Service Industry
-Voice-controlled service robots for hotels, hospitals, or restaurants, creating inclusive job opportunities for differently-abled individuals.
-Hazardous Environments
-Future versions may be deployed in mining, defense, or disaster zones where human access is risky.
-Education & Hobbyists
-A foundational project for learning robotics, IoT, Bluetooth communication, and speech recognition integration.
+Holding a joystick or keeping a finger on a touchscreen can be difficult for someone with limited hand movement. We wanted to see whether a short spoken phrase could replace that continuous input on a model car.
 
-Future Enhancements
-Integration of cameras and environmental sensors (e.g., gas detection) for autonomous monitoring
-Addition of solar panels to improve energy efficiency
-Expansion into smart home and IoT-based automation systems
-Improved natural language processing for more flexible voice commands
+## Proposed solution
 
-Team Members
+We used the phone for speech recognition and the Arduino for motor control. The phone sends a short text message for each phrase. The Arduino runs the motors for a set time, then releases them automatically.
 
-R.M.Vikrant 
+## System workflow
 
-S.Sudharshanan
+![The Android app sends text to the HC-05. An Arduino Uno reads it at 9600 baud and controls four motors through a shield.](Voice-Control.svg)
 
-V.A.Niranjan Balaji
+1. The **Android app** recognises a phrase such as “turn left” and sends `*turn left#`.
+2. The **HC-05 Bluetooth module** passes this text to the Uno over its serial port.
+3. The **Arduino Uno** matches the text to a routine that sets the direction of each motor. The **HW-130 shield** supplies power to the motors.
 
-Date Uploaded: December 2025
-Date of Project: January 2025
-License: Open Source
+## Voice commands
 
-Thank You
+The table shows the delays in the [published sketch](Voice-Controlled-Car-Robot.ino). The car runs longer on the straight sections of the recorded test.
+
+| Say | App sends | Sketch action |
+| --- | --- | --- |
+| Move forward | `*move forward#` | Drive for 0.5 s |
+| Move backward | `*move backward#` | Reverse for 0.5 s |
+| Turn right | `*turn right#` | Turn for 1.5 s |
+| Turn left | `*turn left#` | Turn for 1.5 s |
+| Stop | `*stop#` | Release all four motors |
+
+**Stop timing** — The sketch finishes its current delay before reading another command. A stop request cannot interrupt a timed move, and the wheels can coast after release.
+
+## Key components
+
+| Subsystem | Hardware or software |
+| --- | --- |
+| Voice input | Android phone with a speech recognition app |
+| Wireless link | HC-05 Bluetooth module, UART at 9600 baud |
+| Controller | Arduino Uno (ATmega328P), programmed in the Arduino IDE |
+| Motor control | HW-130 shield, four channels (M1–M4), `AFMotor.h` |
+| Drive system | Four 100 RPM DC gear motors and four wheels |
+| Power | Battery pack and on/off switch |
+
+The [original report](Project-Report.pdf) mentions both L293D and L298N drivers. The [close-up on page 2](Build-Photos.pdf) shows the HW-130 shield fitted to our car. The sketch uses the [Adafruit Motor Shield V1 library](https://github.com/adafruit/Adafruit-Motor-Shield-library).
+
+## Trying the sketch
+
+1. Open [Voice-Controlled-Car-Robot.ino](Voice-Controlled-Car-Robot.ino) in a folder named `Voice-Controlled-Car-Robot`. Install the V1 library linked above.
+2. Keep the wheels off the ground. Disconnect the HC-05 from the Uno’s serial pins for the USB test. Select **Arduino Uno** and the correct port, then upload.
+3. Set Serial Monitor to **9600 baud** and **No line ending**. Send `*move forward#` once and check the wheel directions.
+4. For voice control, reconnect the HC-05 and pair it with an Android phone. Use an app that sends the exact strings in the table. The Android app source is not included.
+
+The sketch preserves the [original command mapping](https://github.com/Vikrantrm/Voice-Controlled-Car-Robot/blob/main/Code.txt). For example, `*move forward#` calls `right()`, which drives M1 and M2 in the opposite direction to M3 and M4. Wheel direction depends on motor wiring. See the [full motor table](Build-Photos.pdf) before adapting the sketch to another chassis.
+
+## Applications and future work
+
+A small service robot could use this interface to carry items across a room. Our next priority would be to let a stop request interrupt movement. A camera and gas sensor could also help an operator inspect a space remotely.
+
+## Team members
+
+- Sudharshanan S
+- [Vikrant R M](https://github.com/Vikrantrm)
+- Niranjan Balaji V A
+
+**Project guide** — Mrs. R. M. Shanthi, Assistant Head of Department, ECE<br>
+**Programme** — Diploma in Electronics and Communication Engineering, second year<br>
+**College** — K. L. Nagaswamy Memorial Polytechnic College, Madurai<br>
+**Academic year** — 2024–2025
+
+[See our final-year Disaster Response Drone project](https://github.com/Vikrantrm/Disaster-Response-Drone)
