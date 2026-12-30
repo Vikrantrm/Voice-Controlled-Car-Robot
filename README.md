@@ -2,13 +2,13 @@
 
 We built a four-wheel car that responds to spoken directions from an Android phone. An Arduino Uno receives each command over Bluetooth and controls the motors. This was our second-year Diploma ECE team project at K. L. Nagaswamy Memorial Polytechnic College, Madurai.
 
-[**Watch the demo with sound (31 s, MP4)**](Voice-Demo.mp4) · [Arduino sketch](Voice-Controlled-Car-Robot.ino) · [Build photos](Build-Photos.pdf) · [Project report](Project-Report.pdf)
+[**Watch the car demo on YouTube**](https://www.youtube.com/shorts/6SDg8eVN6ao) · [Arduino sketch](Voice-Controlled-Car-Robot.ino) · [Build photos](Build-Photos.pdf) · [Project report](Project-Report.pdf)
 
 | Our prototype | Right and left turns |
 | :---: | :---: |
-| [<img src="Prototype.jpg" width="560" alt="Four-wheel robot with a battery pack, motor shield and HC-05 on a black chassis">](Build-Photos.pdf) | [<img src="Drive-Test.gif" width="286" alt="The car turns right and then left on a tiled floor">](Voice-Demo.mp4) |
+| [<img src="Prototype.jpg" width="560" alt="Four-wheel robot with a battery pack, motor shield and HC-05 on a black chassis">](Build-Photos.pdf) | [<img src="Drive-Test.gif" width="286" alt="The car turns right and then left on a tiled floor">](https://www.youtube.com/shorts/6SDg8eVN6ao) |
 
-**Drive test · 19 January 2025** — The car moves forward, reverses and turns in both directions. The recording captures all four spoken commands. The sketch also accepts “stop”.
+**Drive test · 19 January 2025** — The car moves forward, reverses and turns in both directions. The sketch also accepts “stop”.
 
 ## Problem statement
 
